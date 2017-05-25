@@ -73,7 +73,7 @@ With SmartAPI, we do not need to write code for Business & Data access layer.
 
 ### So how it validate data or map store procedure with DTO object ?
 
-The Business layer of SmartAPI internally call AF.DataValidator which handle all static data validation. For this, the DTO object needs to be decorated with validation rules. If you do not decorate DTO with validation rule, then SmartAPI do not carried out static data validation for CRUD operations. For more information & Step by Step implementation of AF.DataValidator, Check out [AF.DataValidation](https://github.com/skc-chy/AF.DataValidation).
+The Business layer of SmartAPI internally call AF.DataValidator which handle all static data validation. For this, the DTO object needs to be decorated with validation rules. If you do not decorate DTO with validation rule, then SmartAPI do not carried out static data validation for CRUD operations. For more information & Step by Step implementation of AF.DataValidator, Check out [AF.DataValidator](https://github.com/skc-chy/AF.DataValidator).
 
 The Data access layer of SmartAPI map DTO with Store procedure for all CRUD operations. So we need to decorate DTO class.
 
