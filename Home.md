@@ -9,7 +9,7 @@ The framework can be used in any Dot net projects.
 ### Limitation
 
 The in-built Data access layer of SmartAPI use AF.DataAccessor to connect database. The AF.DataAccessor only support Sql server. Hence, SmartAPI is compatible with sql server only.
-How to get
+### How to get ?
 
 Install nuget package AF.SmartAPI or alternately download the assembly from this site.
 
@@ -44,40 +44,40 @@ Now, open web.config file and add below sections in `<configSections></configSec
 Now, add below configuration in `<configuration></configuration>` 
 
 
-`<configuration>`
+`<configuration>`                                                                          
 
-`<AFServerSection>`
-`<Elements>`
-`<add Order="1" ServerName="localhost" />`
-`</Elements>`
-`</AFServerSection>`
+`<AFServerSection>`                                                                                          
+`<Elements>`                                                                                      
+`<add Order="1" ServerName="localhost" />`                                                           
+`</Elements>`                                                                                  
+`</AFServerSection>`                                                                      
 
-`<AFDatabaseSection>`
-`<Elements>`
-`<add Name="AF" InitialCatalog="database" UserID="userid" Password="password" />`
-`</Elements>`
-`</AFDatabaseSection>`
+`<AFDatabaseSection>`                                                                
+`<Elements>`                                                                       
+`<add Name="AF" InitialCatalog="database" UserID="userid" Password="password" />`                             
+`</Elements>`                                                                            
+`</AFDatabaseSection>`                                                                            
 
-`<AFSmartAPISection>`
-`<Elements>`
-`<add ConnectionStringName="AF" />`
-`</Elements>`
-`</AFSmartAPISection>`
+`<AFSmartAPISection>`                                                                      
+`<Elements>`                                                                           
+`<add ConnectionStringName="AF" />`                                                                      
+`</Elements>`                                                                                       
+`</AFSmartAPISection>`                                                                              
 
-`</configuration>`
+`</configuration>`                                                                                            
 
 
 If you install it from nuget, then all required configuration will add automatically in the config file. 
 
 With SmartAPI, we do not need to write code for Business & Data access layer. 
 
-**So how it validate data or map store procedure with DTO object ?**
+### So how it validate data or map store procedure with DTO object ?
 
-The Business layer of SmartAPI internally call AF.DataValidator which handle all static data validation. For this, the DTO object needs to be decorated with validation rules. If you do not decorate DTO with validation rule, then SmartAPI do not carried out static data validation for CRUD operations. For more information & Step by Step implementation of AF.DataValidator, Check out *[url:this|https://afdatavalidator.codeplex.com/]*.
+The Business layer of SmartAPI internally call AF.DataValidator which handle all static data validation. For this, the DTO object needs to be decorated with validation rules. If you do not decorate DTO with validation rule, then SmartAPI do not carried out static data validation for CRUD operations. For more information & Step by Step implementation of AF.DataValidator, Check out [AF.DataValidation](https://github.com/skc-chy/AF.DataValidation).
 
 The Data access layer of SmartAPI map DTO with Store procedure for all CRUD operations. So we need to decorate DTO class.
 
-**Steps for Insert/Update/Delete operations**
+### Steps for Insert/Update/Delete operations
 
 Add DTO class name **SmartAPIEntity** and add required properties. In this example, i have created employee module. 
 
@@ -86,12 +86,12 @@ If you want to use static data validation feature, then implement **IAFValidatio
 
 The interface **IAFWriteOperations** will add property **Operation** in DTO class. This property needs to set before passing the DTO object to SmartAPI. Through this property, the framework identify nature of the operations. i.e Insert/Update/delete. 
 
-**Why SmartAPI needs to know Operation type ?**
+### Why SmartAPI needs to know Operation type ?
 
 Because different operation needs different parameters. 
 In case of Insert, we need to pass all Parameters, but in case of Update, we may not need to pass all parameters. In case of Delete, we only need to pass Primary key.
 
-**How SmartAPI map Properties of DTO object with Store procedure ?**
+### How SmartAPI map Properties of DTO object with Store procedure ?
 For this mapping, you need to decorate each property with below attribute. 
 
 
@@ -105,7 +105,7 @@ The second parameter of the attribute is array of operations (Insert/Update/Dele
 
 The third parameter of the attribute is Data type. 
 
-*Steps for Read operation*
+### Steps for Read operation
 
 For Read operation, Decorate properties with below attribute.
 
@@ -128,26 +128,26 @@ Then, pass the DTO object to the SmartAPI along with Store procedure name and Sc
 See code block below.
 
 
-`var employeeEntity = new SmartAPIEntity();`
-`employeeEntity.EmpID = Guid.NewGuid();`
-`employeeEntity.Name = txtName.Text;`
-`employeeEntity.EmployeeAddress = txtAddress.Text;`
-`employeeEntity.Phone = txtPhone.Text;`
-`employeeEntity.EMail = txtEMail.Text;`
+`var employeeEntity = new SmartAPIEntity();`                                         
+`employeeEntity.EmpID = Guid.NewGuid();`                                                
+`employeeEntity.Name = txtName.Text;`                                              
+`employeeEntity.EmployeeAddress = txtAddress.Text;`                                                           
+`employeeEntity.Phone = txtPhone.Text;`                                                                 
+`employeeEntity.EMail = txtEMail.Text;`                                                 
 
-`employeeEntity.Operation = APIOperations.Add;`
+`employeeEntity.Operation = APIOperations.Add;`                                                        
 
 
 `//Create and call Smart API`
-`var smartAPI = AFSmartAPI.CreateSmartAPI();`
-`var result = smartAPI.InsertUpdateDelete(employeeEntity, "InsertEmployee");`
+`var smartAPI = AFSmartAPI.CreateSmartAPI();`                                       
+`var result = smartAPI.InsertUpdateDelete(employeeEntity, "InsertEmployee");`                        
 
- `BindEmployeeGrid();`
+ `BindEmployeeGrid();`                                                      
 
- `if (result.IsValid)`
- `{`
- `lblMessage.Text = "Record added successfuly";`
- `}`
+ `if (result.IsValid)`                                             
+ `{`                                                                
+ `lblMessage.Text = "Record added successfuly";`                                                  
+ `}`                                                                          
 
 
 **If you have any comments or suggestions, Please write to : skc.chy@gmail.com with subject line : AF.SmartAPI**
