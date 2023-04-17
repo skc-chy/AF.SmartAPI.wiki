@@ -17,63 +17,39 @@ Install nuget package AF.SmartAPI.
 
 First, Open up your visual studio to create a Console Application. I have used Visual studio 2022, you can use other version of visual studio as well.
 
-![](https://s6.postimg.org/6pgakiw59/New_Project_1.png)
-
 Now, Install nuget package AF.SmartAPI from nuget Gallery.
 
 
 `install-package AF.SmartAPI`
 
 
-The SmartAPI has dependency on other two nuget package, AF.DataAccessor and AF.DataValidator. If you install SmartAPI from nuget, then it will install dependent component as well. But, if you download the assembly from this site, then you need to install these two dependent component manually.
+The SmartAPI has dependency on other two nuget package, AF.DataAccessor and AF.DataValidator. If you install SmartAPI from nuget, then it will install dependent component as well.
 
-Now, open web.config file and add below sections in `<configSections></configSections>`
+Once the package got installed, it will add below JSON files in the project
 
+* `AFAuditTrail.json`
+* `AFSmartAPISetting.json`
 
-`<configSections>`
+Right click on these two files and set below property:
 
-`<section name="AFServerSection" requirePermission="false" type="Architecture.Foundation.DataAccessor.Configuration.Server.AFServerSection, Architecture.Foundation.DataAccessor" />`
+* `Build Action: Content`
+* `Copy to Output Directory : Copy always`
 
-`<section name="AFDatabaseSection" requirePermission="false" type="Architecture.Foundation.DataAccessor.Configuration.Database.AFDatabaseSection, Architecture.Foundation.DataAccessor" />`
+![](https://github.com/skc-chy/AF.Images/blob/master/AF.SmartAPI/Step1.PNG)
 
-`<section name="AFSmartAPISection" requirePermission="false" type="Architecture.Foundation.SmartAPI.Configuration.AFSmartAPISection,Architecture.Foundation.SmartAPI" />`
+This package uses AF.DataAccessor nuget package to connect to sql database.Hence configure AFDataAccessor.json file with sql connection string. For more information on AF.DataAccessor & it's configuration check [here](https://github.com/skc-chy/AF.DataAccessor/wiki)
 
-`</configSections>`
+Open the file AFSmartAPISetting.json and set section AFConnectionStringName.The AFConnectionStringName is the connection string key defined in file AFDataAccessor.json. 
 
+Now, Add nuget package `System.Data.SqlClient 4.8.5` to the project. 
 
-Now, add below configuration in `<configuration></configuration>` 
-
-
-`<configuration>`                                                                          
-
-`<AFServerSection>`                                                                                          
-`<Elements>`                                                                                      
-`<add Order="1" ServerName="localhost" />`                                                           
-`</Elements>`                                                                                  
-`</AFServerSection>`                                                                      
-
-`<AFDatabaseSection>`                                                                
-`<Elements>`                                                                       
-`<add Name="AF" InitialCatalog="database" UserID="userid" Password="password" />`                             
-`</Elements>`                                                                            
-`</AFDatabaseSection>`                                                                            
-
-`<AFSmartAPISection>`                                                                      
-`<Elements>`                                                                           
-`<add ConnectionStringName="AF" />`                                                                      
-`</Elements>`                                                                                       
-`</AFSmartAPISection>`                                                                              
-
-`</configuration>`                                                                                            
-
-
-If you install it from nuget, then all required configuration will add automatically in the config file. 
+![](https://github.com/skc-chy/AF.Images/blob/master/AF.SmartAPI/Step2.PNG)
 
 With SmartAPI, we do not need to write code for Business & Data access layer. 
 
 ### So how it validate data or map store procedure with DTO object ?
 
-The Business layer of SmartAPI internally call AF.DataValidator which handle all static data validation. For this, the DTO object needs to be decorated with validation rules. If you do not decorate DTO with validation rule, then SmartAPI do not carried out static data validation for CRUD operations. For more information & Step by Step implementation of AF.DataValidator, Check out [AF.DataValidator](https://github.com/skc-chy/AF.DataValidator).
+The Business layer of SmartAPI internally call AF.DataValidator which handle all static data validation. For this, the DTO object needs to be decorated with validation rules. If you do not decorate DTO with validation rule, then SmartAPI do not carried out static data validation for CRUD operations. For more information & Step by Step implementation of AF.DataValidator, Check out [AF.DataValidator](https://github.com/skc-chy/AF.DataValidator/wiki).
 
 The Data access layer of SmartAPI map DTO with Store procedure for all CRUD operations. So we need to decorate DTO class.
 
@@ -130,10 +106,10 @@ See code block below.
 
 `var employeeEntity = new SmartAPIEntity();`                                         
 `employeeEntity.EmpID = Guid.NewGuid();`                                                
-`employeeEntity.Name = txtName.Text;`                                              
-`employeeEntity.EmployeeAddress = txtAddress.Text;`                                                           
-`employeeEntity.Phone = txtPhone.Text;`                                                                 
-`employeeEntity.EMail = txtEMail.Text;`                                                 
+`employeeEntity.Name = 'Employee Name';`                                              
+`employeeEntity.EmployeeAddress = 'Employee Address';`                                                           
+`employeeEntity.Phone = 'Employee Phone';`                                                                 
+`employeeEntity.EMail = 'Employee Email';`                                                 
 
 `employeeEntity.Operation = APIOperations.Add;`                                                        
 
@@ -146,7 +122,7 @@ See code block below.
 
  `if (result.IsValid)`                                             
  `{`                                                                
- `lblMessage.Text = "Record added successfuly";`                                                  
+ `Console.WriteLine("Record added successfuly");`                                                  
  `}`                                                                          
 
 
