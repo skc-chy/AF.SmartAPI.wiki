@@ -11,11 +11,11 @@ The framework can be used in any Dot net projects.
 The in-built Data access layer of SmartAPI use AF.DataAccessor to connect database. The AF.DataAccessor only support Sql server. Hence, SmartAPI is compatible with sql server only.
 ### How to get ?
 
-Install nuget package AF.SmartAPI or alternately download the assembly from this site.
+Install nuget package AF.SmartAPI.
 
 ## Step by Step implementation of AF.SmartAPI
 
-First, Open up your visual studio to create a new web form project. I have used Visual studio 2015, you can use other version of visual studio as well.
+First, Open up your visual studio to create a Console Application. I have used Visual studio 2022, you can use other version of visual studio as well.
 
 ![](https://s6.postimg.org/6pgakiw59/New_Project_1.png)
 
