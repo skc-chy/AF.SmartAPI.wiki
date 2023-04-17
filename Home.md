@@ -45,6 +45,8 @@ Now, Add nuget package `System.Data.SqlClient 4.8.5` to the project.
 
 ![](https://github.com/skc-chy/AF.Images/blob/master/AF.SmartAPI/Step2.PNG)
 
+
+
 With SmartAPI, we do not need to write code for Business & Data access layer. 
 
 ### So how it validate data or map store procedure with DTO object ?
